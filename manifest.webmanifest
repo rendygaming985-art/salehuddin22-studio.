@@ -1,0 +1,10 @@
+{
+  "name": "Salehuddin Creator",
+  "short_name": "Salehuddin",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f4f9",
+  "theme_color": "#5427d8",
+  "description": "AI Film & Video Production Studio"
+}
