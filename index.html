@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#5526d8">
+  <meta name="description" content="SALEHUDDIN 22 STUDIO — studio storyboard dan produksi video berbasis web.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Salehuddin 22">
+  <title>SALEHUDDIN 22 STUDIO</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <style>
+    :root {
+      --purple:#5427d8; --purple2:#6e40ee; --purple-dark:#3511a7;
+      --yellow:#ffd928; --yellow2:#ffe875; --ink:#22202d; --muted:#777386;
+      --line:#ddd9eb; --paper:#fff; --canvas:#f5f4f8; --green:#16865d;
+      --shadow:0 8px 24px rgba(38,23,85,.11); --radius:18px;
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%;background:var(--canvas);color:var(--ink)}
+    button,input,select,textarea{font:inherit}
+    button{cursor:pointer}
+    .app{min-height:100vh;display:grid;grid-template-columns:300px minmax(0,1fr)}
+    .sidebar{background:linear-gradient(180deg,#4a1cc7 0%,#6235ed 48%,#4b20c8 100%);color:white;padding:15px 13px 24px;min-height:100vh;overflow:auto;border-right:5px solid #31109a}
+    .brand{display:flex;align-items:center;gap:12px;padding:5px 4px 16px;border-bottom:1px solid rgba(255,255,255,.22);margin-bottom:14px}
+    .brand-mark{width:48px;height:48px;border-radius:15px;background:var(--yellow);color:#32158e;display:grid;place-items:center;font-size:25px;font-weight:1000;box-shadow:0 4px 0 rgba(0,0,0,.14)}
+    .brand h1{font-size:16px;line-height:1.05;margin:0;font-weight:1000;letter-spacing:.3px}
+    .brand p{font-size:9px;line-height:1.35;margin:5px 0 0;color:#e3d8ff;font-weight:800;letter-spacing:.45px}
+    .pro{margin-top:6px;display:inline-block;background:var(--yellow);color:#4b278e;border-radius:6px;padding:4px 8px;font-size:9px;font-weight:1000}
+    .sidebar-head{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:1000;text-transform:uppercase;letter-spacing:.35px;color:#e5d9ff;margin:12px 3px 8px}
+    .side-card{background:rgba(40,9,135,.25);border:1px solid rgba(255,255,255,.23);border-radius:19px;padding:13px;margin:10px 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+    .option-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .choice{background:#f8f7ff;color:#342b48;border:2px solid #d7d0f2;border-radius:13px;padding:10px 7px;font-size:12px;font-weight:850;min-height:47px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+    .choice.active{background:var(--yellow);border-color:#dcb500;color:#4c3681}
+    .choice:hover,.small-choice:hover{filter:brightness(.97)}
+    .wide{width:100%}
+    .field-label{display:block;font-size:11px;color:#eee7ff;font-weight:850;margin:11px 0 6px}
+    .field{width:100%;border:2px solid #d9d4e8;background:#fff;color:#292536;border-radius:13px;padding:11px 12px;min-height:44px;outline:none}
+    .field:focus{border-color:#ffdb29;box-shadow:0 0 0 3px rgba(255,217,40,.2)}
+    textarea.field{min-height:94px;resize:vertical;line-height:1.5}
+    .duration-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+    .small-choice{background:#f7f5ff;border:1px solid #d5ceef;border-radius:9px;padding:8px 3px;color:#3b3156;font-size:11px;font-weight:850}
+    .small-choice.active{background:var(--yellow);border-color:#dcb500}
+    .toggle-row{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#f2ebff;font-size:12px;font-weight:750;margin-top:12px}
+    .switch{width:40px;height:23px;position:relative;display:inline-block;flex:none}
+    .switch input{opacity:0;width:0;height:0}
+    .slider{position:absolute;inset:0;border-radius:30px;background:#a99bd5;transition:.2s}
+    .slider:before{content:"";position:absolute;width:17px;height:17px;left:3px;top:3px;background:white;border-radius:50%;transition:.2s}
+    .switch input:checked + .slider{background:#f4cc16}
+    .switch input:checked + .slider:before{transform:translateX(17px);background:#3d2874}
+    .sidebar-note{font-size:10px;line-height:1.5;color:#e0d5ff;margin:15px 5px 0}
+    .main{min-width:0;display:flex;flex-direction:column}
+    .topbar{position:sticky;top:0;z-index:5;background:var(--purple);padding:12px 15px;display:flex;align-items:center;gap:8px;overflow-x:auto;box-shadow:0 4px 12px rgba(31,14,85,.2)}
+    .top-tab{flex:none;border:2px solid #e4ddff;border-radius:13px;background:#faf9ff;color:#2f2b3b;padding:10px 13px;font-weight:900;font-size:12px;white-space:nowrap;box-shadow:0 2px 0 rgba(0,0,0,.13)}
+    .top-tab.active{background:var(--yellow);border-color:#e0bd00;color:#4b3482}
+    .top-tab .ico{margin-right:5px}
+    .mobile-brand{display:none;color:white;font-weight:1000;white-space:nowrap;margin-right:4px}
+    .content{padding:17px 18px 34px;max-width:1800px;width:100%;margin:0 auto}
+    .page-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px;flex-wrap:wrap}
+    .page-title{margin:0;font-size:21px;font-weight:1000;letter-spacing:-.4px}
+    .subline{color:var(--muted);font-size:12px;margin-top:4px}
+    .head-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .btn{border:2px solid #d8d4e2;background:#fff;border-radius:12px;padding:10px 13px;font-size:12px;font-weight:900;color:#312c40;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+    .btn:hover{transform:translateY(-1px)}
+    .btn.primary{background:var(--purple);border-color:var(--purple-dark);color:#fff}
+    .btn.yellow{background:var(--yellow);border-color:#dfba00;color:#48358b}
+    .btn.soft{background:#f8f5ff}
+    .btn.danger{color:#b4233a;border-color:#f0c6cd;background:#fff7f8}
+    .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+    .workspace{background:#fff;border:2px solid #dedbe7;border-radius:21px;padding:15px;box-shadow:var(--shadow);min-height:520px}
+    .notice{display:flex;gap:10px;align-items:flex-start;background:#fff9dc;border:1px solid #f1dc82;padding:11px 13px;border-radius:12px;font-size:11px;line-height:1.45;color:#62521a;margin-bottom:14px}
+    .notice strong{color:#483900}
+    .scene-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+    .scene-card{border:2px solid #cfcbd8;border-radius:16px;overflow:hidden;background:#fff;min-width:0;box-shadow:0 4px 10px rgba(30,20,60,.08)}
+    .art{height:270px;position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(140deg,#243a37,#71866d 50%,#d8c39a)}
+    .art:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 78% 20%,rgba(255,236,185,.65),transparent 26%),linear-gradient(180deg,transparent 45%,rgba(18,22,24,.55));z-index:-1}
+    .art.shop{background:linear-gradient(90deg,#385247 0 23%,#b19a6f 23% 70%,#314b3f 70%);}
+    .art.rain{background:linear-gradient(145deg,#253b55,#6c8290 52%,#1b263c)}
+    .art.home{background:linear-gradient(145deg,#8c684b,#e7cfa2 45%,#476653)}
+    .art.road{background:linear-gradient(145deg,#607a67,#d5ba80 53%,#394b42)}
+    .art.night{background:linear-gradient(145deg,#18243e,#594a72 56%,#17253b)}
+    .art.close{background:linear-gradient(135deg,#8e6c4b,#d8b991 55%,#5a7056)}
+    .art-label{position:absolute;top:10px;left:10px;background:rgba(20,16,37,.78);color:#fff;padding:5px 8px;border-radius:7px;font-size:10px;font-weight:900;letter-spacing:.3px}
+    .art-watermark{position:absolute;right:10px;top:10px;background:rgba(255,217,40,.94);color:#4b3382;padding:5px 8px;border-radius:7px;font-size:9px;font-weight:1000}
+    .sunlight{position:absolute;width:190px;height:190px;border-radius:50%;background:rgba(255,230,175,.17);filter:blur(4px);right:-35px;top:-55px}
+    .shop-sign{position:absolute;top:13%;left:28%;right:12%;height:18%;background:rgba(236,219,177,.85);border:5px solid rgba(73,48,34,.8);display:grid;place-items:center;text-align:center;color:#51422f;font-family:Georgia,serif;font-weight:1000;font-size:clamp(12px,1.5vw,20px);letter-spacing:2px;box-shadow:0 5px 10px rgba(0,0,0,.2)}
+    .window{position:absolute;top:31%;left:28%;width:42%;height:37%;background:linear-gradient(120deg,rgba(17,32,29,.9),rgba(42,67,51,.8));border:7px solid #4a3327;box-shadow:inset 0 0 0 2px rgba(255,255,255,.2)}
+    .counter{position:absolute;right:4%;bottom:20%;height:18%;width:25%;background:#6c4b34;border:4px solid #4c3428;transform:skewY(-5deg)}
+    .plant{position:absolute;bottom:8%;font-size:clamp(35px,5vw,65px);filter:drop-shadow(0 5px 4px rgba(0,0,0,.3))}
+    .plant.p1{left:2%}.plant.p2{right:2%;font-size:clamp(45px,6vw,78px)}
+    .actor{position:absolute;bottom:11%;width:12%;height:43%;border-radius:44% 44% 15% 15%;background:var(--shirt,#d9d2c5);box-shadow:inset -7px 0 rgba(0,0,0,.12),0 7px 10px rgba(0,0,0,.22)}
+    .actor:before{content:"";position:absolute;top:-19%;left:20%;width:60%;aspect-ratio:1;border-radius:50%;background:#b9805e;border:3px solid rgba(65,42,31,.8)}
+    .actor:after{content:"";position:absolute;bottom:-25%;left:17%;width:66%;height:31%;background:#282b30;border-radius:5px}
+    .actor.a1{left:33%;--shirt:#3d6573}.actor.a2{left:48%;height:47%;--shirt:#eee4d1}.actor.a3{left:64%;height:48%;--shirt:#e8e8e2}
+    .art.rain .actor{bottom:8%}.art.rain .window{background:linear-gradient(120deg,#253249,#344963)}
+    .art-emoji{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(38px,5vw,70px);filter:drop-shadow(0 5px 5px rgba(0,0,0,.3))}
+    .scene-meta{padding:12px 13px 13px}
+    .scene-line{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .scene-line h3{font-size:14px;margin:0;font-weight:1000}
+    .scene-no{font-size:10px;color:#6b55ad;font-weight:950;background:#f0ebff;padding:5px 7px;border-radius:7px;white-space:nowrap}
+    .scene-desc{font-size:11px;color:#716c7d;line-height:1.45;margin:8px 0 11px;min-height:32px}
+    .scene-buttons{display:flex;gap:7px;flex-wrap:wrap}
+    .scene-buttons .btn{padding:8px 10px;font-size:10px}
+    .detail-panel{margin-top:15px;border:1px solid #e2ddea;border-radius:14px;overflow:hidden}
+    .detail-toggle{width:100%;background:#fffbe3;border:0;padding:13px 15px;text-align:left;font-weight:950;color:#4a3e1e;display:flex;align-items:center;justify-content:space-between}
+    .detail-body{padding:14px;background:#fff;border-top:1px solid #eee5c4;display:none}
+    .detail-body.open{display:block}
+    .detail-body textarea{width:100%;min-height:95px;border:1px solid #d8d2e4;border-radius:11px;padding:10px;line-height:1.5}
+    .action-strip{border-top:2px solid #e6e2ed;margin-top:16px;padding-top:14px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+    .action-strip .btn{min-width:122px}
+    .action-strip .btn.primary{min-width:160px}
+    .select-inline{border:2px solid #ddd8e8;border-radius:11px;background:#fff;padding:9px 10px;font-size:11px;font-weight:800}
+    .section-panel{background:#fff;border:2px solid #e0dce9;border-radius:18px;padding:17px;box-shadow:var(--shadow)}
+    .section-panel h2{margin:0 0 7px;font-size:19px}
+    .section-panel>p{margin:0 0 15px;color:var(--muted);font-size:12px;line-height:1.5}
+    .entity-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .entity-card{border:1px solid #e2deea;border-radius:14px;padding:13px;background:#fff}
+    .entity-card .entity-icon{width:42px;height:42px;border-radius:12px;background:#f1ecff;display:grid;place-items:center;font-size:21px;margin-bottom:8px}
+    .entity-card h3{margin:0 0 5px;font-size:13px}
+    .entity-card p{margin:0;color:#777184;font-size:11px;line-height:1.5}
+    .entity-card .btn{margin-top:10px;width:100%;padding:8px}
+    .script-area{width:100%;min-height:320px;border:1px solid #ded9e9;border-radius:13px;padding:14px;line-height:1.65;color:#393448;resize:vertical}
+    .thumb-preview{max-width:760px;aspect-ratio:16/9;width:100%;margin:12px auto 0;border-radius:15px;overflow:hidden;position:relative;background:radial-gradient(circle at 75% 20%,#9577eb,transparent 30%),linear-gradient(130deg,#20134d,#5925c8 55%,#201631);display:grid;place-items:center;text-align:center;padding:30px;color:white;border:4px solid #17112c}
+    .thumb-preview:before{content:"";position:absolute;inset:15px;border:1px solid rgba(255,255,255,.3);border-radius:8px}
+    .thumb-preview .thumb-kicker{font-size:clamp(10px,2vw,18px);font-weight:900;letter-spacing:3px;color:#ffe46a;text-transform:uppercase;z-index:1}
+    .thumb-preview .thumb-title{font-size:clamp(24px,5.2vw,54px);font-weight:1000;line-height:1.05;text-transform:uppercase;text-shadow:0 4px 0 #31137f,0 7px 22px #000;max-width:90%;z-index:1;margin:10px 0}
+    .thumb-preview .thumb-sub{z-index:1;background:#ffdc29;color:#37236c;border-radius:7px;padding:7px 12px;font-size:clamp(10px,1.8vw,15px);font-weight:1000}
+    .render-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}
+    .checklist{display:grid;gap:9px;margin:12px 0}
+    .check{display:flex;align-items:center;gap:9px;padding:10px;border:1px solid #e6e1ed;border-radius:10px;font-size:12px}
+    .check input{accent-color:#5c31df;width:17px;height:17px}
+    .empty-video{border:2px dashed #d4cfe0;border-radius:14px;min-height:180px;display:grid;place-items:center;text-align:center;padding:20px;color:#777184;background:#faf9fc;font-size:12px}
+    .video-preview{width:100%;max-height:340px;background:#111;border-radius:12px}
+    .toast{position:fixed;z-index:30;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#21163f;color:#fff;padding:11px 16px;border-radius:12px;font-size:12px;font-weight:800;box-shadow:var(--shadow);transition:.25s;max-width:90vw;text-align:center}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    .modal-backdrop{position:fixed;z-index:40;inset:0;background:rgba(20,12,43,.58);display:none;align-items:center;justify-content:center;padding:18px}
+    .modal-backdrop.show{display:flex}
+    .modal{background:#fff;border-radius:18px;padding:20px;max-width:480px;width:100%;box-shadow:0 22px 70px rgba(0,0,0,.25)}
+    .modal h2{margin:0 0 8px;font-size:18px}.modal p{font-size:12px;line-height:1.6;color:#6d6878}.modal .btn{margin-top:10px}
+    .mobile-menu{display:none}
+    .footer-note{text-align:center;color:#928ca0;font-size:10px;margin:15px 0 0;line-height:1.5}
+    @media(max-width:1050px){.app{grid-template-columns:265px minmax(0,1fr)}.sidebar{padding:12px 10px}.content{padding:13px}.scene-grid{gap:10px}.art{height:230px}.top-tab{padding:9px 11px}}
+    @media(max-width:760px){
+      .app{display:block}.sidebar{min-height:0;height:auto;max-height:0;padding:0 12px;overflow:hidden;border-right:0;border-bottom:0;transition:max-height .25s,padding .25s}
+      .sidebar.open{max-height:1600px;padding:12px;border-bottom:4px solid #32109e;overflow:auto}
+      .mobile-menu{display:inline-flex}.topbar{padding:10px;gap:6px}.mobile-brand{display:inline-block}.top-tab{font-size:11px;padding:9px 10px}
+      .content{padding:12px 10px 26px}.page-title{font-size:18px}.workspace{padding:10px;border-radius:16px;min-height:420px}
+      .scene-grid{grid-template-columns:1fr}.art{height:auto;aspect-ratio:16/10}.scene-desc{min-height:0}
+      .entity-grid{grid-template-columns:1fr 1fr}.render-grid{grid-template-columns:1fr}.head-actions{width:100%}.head-actions .btn{flex:1}
+      .action-strip .btn{flex:1;min-width:calc(50% - 8px)}.action-strip .btn.primary{min-width:100%}
+    }
+    @media(max-width:390px){.entity-grid{grid-template-columns:1fr}.top-tab{font-size:10px;padding:8px}.brand h1{font-size:14px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">🎬</div>
+      <div><h1>SALEHUDDIN 22<br>STUDIO</h1><p>DARI IDE JADI FILM SINEMATIK.<br>ATUR CERITA, KARAKTER & ADEGAN.</p><span class="pro">✦ STORYBOARD STUDIO</span></div>
+    </div>
+    <div class="sidebar-head"><span>⚙ Pengaturan Proyek</span><span>▾</span></div>
+    <div class="side-card">
+      <div class="sidebar-head" style="margin-top:0">▣ Rasio Video</div>
+      <div class="option-grid"><button class="choice active" data-ratio="9:16">▯ 9:16<br>(Vertikal)</button><button class="choice" data-ratio="16:9">▰ 16:9<br>(Horizontal)</button></div>
+    </div>
+    <div class="side-card">
+      <div class="sidebar-head" style="margin-top:0">✧ Resolusi Video</div>
+      <div class="option-grid"><button class="choice active" data-resolution="360p">⚡ 360p<br>(Pratinjau)</button><button class="choice" data-resolution="720p">✦ 720p<br>(HD)</button><button class="choice" data-resolution="1080p">✦ 1080p<br>(Full HD)</button><button class="choice" data-resolution="4K">✦ 4K<br>(UHD)</button></div>
+    </div>
+    <div class="side-card">
+      <div class="sidebar-head" style="margin-top:0"><span>▣ Durasi per Klip</span><span id="durationStatus">AKTIF: 12S</span></div>
+      <button class="choice wide" id="autoDuration">⚡ Auto Duration (Otomatis Optimal)</button>
+      <div class="field-label">ATUR MANUAL (DETIK):</div>
+      <div class="duration-grid" id="durationGrid">
+        <button class="small-choice" data-duration="5">5s</button><button class="small-choice" data-duration="6">6s</button><button class="small-choice" data-duration="7">7s</button><button class="small-choice" data-duration="8">8s</button><button class="small-choice" data-duration="9">9s</button><button class="small-choice" data-duration="10">10s</button><button class="small-choice" data-duration="11">11s</button><button class="small-choice active" data-duration="12">12s</button><button class="small-choice" data-duration="13">13s</button><button class="small-choice" data-duration="14">14s</button><button class="small-choice" data-duration="15">15s</button>
+      </div>
+    </div>
+    <div class="side-card">
+      <div class="sidebar-head" style="margin-top:0">✧ Skenario Studio</div>
+      <label class="field-label" for="projectTitle">Judul Proyek:</label><input class="field" id="projectTitle" value="Pertemuan di Toko Bunga Melati" placeholder="Judul buatan Anda...">
+      <label class="field-label" for="genre">Genre Cerita:</label><select class="field" id="genre"><option>Romantis & Drama</option><option>Horor & Misteri</option><option>Komedi</option><option>Aksi & Petualangan</option><option>Fantasi</option><option>Dokumenter</option><option>Thriller</option><option>Inspirasi & Keluarga</option></select>
+      <label class="field-label" for="country">🌐 Latar Negara:</label><select class="field" id="country"><option>Indonesia</option><option>Amerika Serikat</option><option>Malaysia</option><option>Jepang</option><option>Korea Selatan</option><option>Inggris</option><option>Prancis</option><option>Negara fiksi</option></select>
+      <label class="field-label" for="dialogueLang">Bahasa Dialog:</label><select class="field" id="dialogueLang"><option>Bahasa Indonesia</option><option>English</option><option>Bahasa Melayu</option><option>Tanpa dialog</option></select>
+      <label class="field-label" for="storyIdea">Ide / Ringkasan Cerita:</label><textarea class="field" id="storyIdea" placeholder="Tuliskan ide cerita, konflik, dan ending yang diinginkan...">Seorang perempuan datang ke toko bunga. Dua orang pria memiliki hubungan masa lalu dengannya. Pertemuan itu membuka rahasia dan pilihan baru.</textarea>
+      <div class="toggle-row"><span>Dialog dalam adegan</span><label class="switch"><input id="dialogueToggle" type="checkbox" checked><span class="slider"></span></label></div>
+      <div class="toggle-row"><span>Jaga konsistensi karakter</span><label class="switch"><input id="consistencyToggle" type="checkbox" checked><span class="slider"></span></label></div>
+      <div class="toggle-row"><span>Prompt sinematik detail</span><label class="switch"><input id="cinematicToggle" type="checkbox" checked><span class="slider"></span></label></div>
+      <button class="btn yellow wide" id="generateStory" style="margin-top:14px">✦ Susun Skenario & Adegan</button>
+    </div>
+    <p class="sidebar-note">Simpan proyek secara otomatis di perangkat ini. Jangan masukkan API key atau kata sandi ke dalam file HTML publik.</p>
+  </aside>
+
+  <main class="main">
+    <nav class="topbar" aria-label="Navigasi utama">
+      <button class="btn primary mobile-menu" id="menuBtn">☰ Pengaturan</button><span class="mobile-brand">SALEHUDDIN 22</span>
+      <button class="top-tab" data-tab="script">▤ Naskah</button>
+      <button class="top-tab" data-tab="characters">♟ Karakter <span id="characterCount">(3)</span></button>
+      <button class="top-tab" data-tab="locations">⌖ Lokasi <span id="locationCount">(3)</span></button>
+      <button class="top-tab" data-tab="props">⬡ Properti <span id="propsCount">(3)</span></button>
+      <button class="top-tab active" data-tab="scenes">▧ Adegan <span id="sceneCount">(6)</span></button>
+      <button class="top-tab" data-tab="thumbnail">⚑ Thumbnail</button>
+      <button class="top-tab" data-tab="render">▣ Render Video</button>
+    </nav>
+    <div class="content">
+      <div class="page-head">
+        <div><h2 class="page-title" id="pageTitle">Storyboard Adegan</h2><div class="subline" id="pageSubtitle">Atur urutan visual, prompt, dan detail setiap adegan.</div></div>
+        <div class="head-actions"><button class="btn soft" id="saveProject">▣ Simpan Proyek</button><button class="btn yellow" id="exportProject">⬇ Ekspor JSON</button></div>
+      </div>
+      <div id="view"></div>
+      <div class="footer-note">SALEHUDDIN 22 STUDIO · Versi Web/PWA · Proyek tersimpan di browser perangkat ini</div>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal-backdrop" id="modalBackdrop"><div class="modal"><h2 id="modalTitle">Informasi</h2><p id="modalText"></p><button class="btn primary wide" id="modalClose">Mengerti</button></div></div>
+<input type="file" id="videoUpload" accept="video/*" hidden>
+<script>
+(() => {
+  'use strict';
+  const $ = (selector, root=document) => root.querySelector(selector);
+  const $$ = (selector, root=document) => [...root.querySelectorAll(selector)];
+  const storageKey = 'salehuddin22-studio-project-v1';
+  const defaultScenes = [
+    {title:'Pertemuan di Toko Bunga',place:'Toko Bunga Melati',description:'Tiga tokoh bertemu di depan toko bunga. Suasana canggung mulai terasa.',promptId:'Tiga karakter utama bertemu di depan Toko Bunga Melati. Perempuan membawa buket bunga putih, pria pertama memakai jaket kotak-kotak biru, pria kedua memakai kemeja putih. Komposisi sinematik, ekspresi natural, suasana realistis.',promptEn:'Three main characters meet in front of Melati Flower Shop. The woman holds a white flower bouquet, the first man wears a blue plaid jacket, the second man wears a white shirt. Cinematic composition, natural expressions, realistic atmosphere.',art:'shop',icon:'💐'},
+    {title:'Rahasia yang Terungkap',place:'Toko Bunga Melati',description:'Percakapan singkat membuat ketiganya menyadari ada rahasia yang belum selesai.',promptId:'Medium shot ketiga karakter berbicara di depan toko bunga, ekspresi emosional tertahan, buket bunga menjadi fokus foreground, detail wajah natural, pencahayaan siang lembut.',promptEn:'Medium shot of three characters talking in front of a flower shop, restrained emotional expressions, bouquet in the foreground, natural facial details, soft daylight.',art:'shop',icon:'🤫'},
+    {title:'Kenangan Lama',place:'Jalan Kecil',description:'Salah satu tokoh mengingat kejadian lama ketika berjalan meninggalkan toko.',promptId:'Karakter perempuan berjalan perlahan di jalan kecil yang dipenuhi pepohonan, menatap buket bunga dengan ekspresi mengenang, cinematic wide shot.',promptEn:'The woman walks slowly along a small tree-lined street, looking at the bouquet with a nostalgic expression, cinematic wide shot.',art:'road',icon:'🌿'},
+    {title:'Hujan dan Kejujuran',place:'Teras Rumah',description:'Hujan turun. Percakapan jujur akhirnya terjadi di teras rumah.',promptId:'Adegan dramatis di teras rumah saat hujan, dua karakter berbicara dengan jujur, suasana biru dingin, pantulan air di lantai, camera eye-level.',promptEn:'Dramatic scene on a house porch during rain, two characters speak honestly, cool blue atmosphere, water reflections on the floor, eye-level camera.',art:'rain',icon:'🌧️'},
+    {title:'Pilihan Hati',place:'Ruang Keluarga',description:'Tokoh utama harus menentukan pilihan setelah mendengar semua kebenaran.',promptId:'Interior ruang keluarga yang hangat, karakter utama duduk berpikir di dekat jendela, ekspresi tegas namun emosional, warm cinematic lighting.',promptEn:'Warm living room interior, the main character sits thinking near the window, determined yet emotional expression, warm cinematic lighting.',art:'home',icon:'❤️'},
+    {title:'Awal yang Baru',place:'Toko Bunga Melati',description:'Cerita berakhir dengan suasana tenang dan harapan untuk memulai kembali.',promptId:'Ending sinematik di depan toko bunga saat senja lembut, karakter utama tersenyum kecil sambil membawa bunga, suasana optimistis, film still, realistic.',promptEn:'Cinematic ending in front of a flower shop under soft evening light, the main character gives a small smile while holding flowers, optimistic mood, realistic film still.',art:'close',icon:'🌼'}
+  ];
+  const starter = {
+    title:'Pertemuan di Toko Bunga Melati',genre:'Romantis & Drama',country:'Indonesia',dialogueLang:'Bahasa Indonesia',
+    storyIdea:'Seorang perempuan datang ke toko bunga. Dua orang pria memiliki hubungan masa lalu dengannya. Pertemuan itu membuka rahasia dan pilihan baru.',
+    ratio:'9:16',resolution:'360p',duration:12,autoDuration:false,dialogue:true,consistency:true,cinematic:true,
+    script:'JUDUL: Pertemuan di Toko Bunga Melati\nGENRE: Romantis & Drama\n\nADEGAN 1 — PERTEMUAN\nSeorang perempuan tiba di toko bunga dan bertemu dua pria yang mengenalnya.\n\nADEGAN 2 — RAHASIA\nPercakapan singkat membuka kembali masalah masa lalu.\n\nADEGAN 3 — KENANGAN\nTokoh utama mengingat kejadian yang mengubah hubungan mereka.\n\nADEGAN 4 — KEJUJURAN\nDi tengah hujan, kebenaran akhirnya disampaikan.\n\nADEGAN 5 — PILIHAN\nTokoh utama memutuskan langkah yang akan diambil.\n\nADEGAN 6 — AWAL BARU\nSemua tokoh mulai menerima keadaan dan membuka lembaran baru.',
+    scenes:defaultScenes,
+    characters:[{name:'Maya',role:'Tokoh utama',look:'Perempuan muda, rambut hitam panjang, blus putih, membawa buket bunga.'},{name:'Ardi',role:'Teman lama',look:'Pria dewasa, jaket kotak-kotak biru, celana gelap.'},{name:'Raka',role:'Tokoh pendukung',look:'Pria dewasa, kemeja putih, celana hitam.'}],
+    locations:[{name:'Toko Bunga Melati',desc:'Toko bunga kecil dengan banyak tanaman hijau.'},{name:'Jalan Kecil',desc:'Jalan rindang di sekitar toko.'},{name:'Teras Rumah',desc:'Teras rumah saat hujan.'}],
+    props:[{name:'Buket bunga putih',desc:'Buket bunga yang dibawa Maya.'},{name:'Kursi kayu',desc:'Kursi di depan toko.'},{name:'Vas bunga',desc:'Vas kaca di meja toko.'}],
+    videoUrl:'',activeScene:0
+  };
+  let state = structuredCloneSafe(starter);
+  let activeTab = 'scenes';
+  let uploadedVideoUrl = '';
+  let toastTimer;
+  function structuredCloneSafe(value){return JSON.parse(JSON.stringify(value));}
+  function toast(message){const el=$('#toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2700);}
+  function modal(title,text){$('#modalTitle').textContent=title;$('#modalText').textContent=text;$('#modalBackdrop').classList.add('show');}
+  function persist(){try{localStorage.setItem(storageKey,JSON.stringify(state));}catch(e){toast('Penyimpanan browser penuh. Ekspor JSON sebagai cadangan.');}}
+  function loadSaved(){try{const raw=localStorage.getItem(storageKey);if(raw){const parsed=JSON.parse(raw);state={...state,...parsed};}}catch(e){console.warn('Saved project not loaded',e);}}
+  function updateCounts(){ $('#characterCount').textContent=`(${state.characters.length})`;$('#locationCount').textContent=`(${state.locations.length})`;$('#propsCount').textContent=`(${state.props.length})`;$('#sceneCount').textContent=`(${state.scenes.length})`; }
+  function syncSidebar(){
+    $('#projectTitle').value=state.title;$('#genre').value=state.genre;$('#country').value=state.country;$('#dialogueLang').value=state.dialogueLang;$('#storyIdea').value=state.storyIdea;
+    $('#dialogueToggle').checked=state.dialogue;$('#consistencyToggle').checked=state.consistency;$('#cinematicToggle').checked=state.cinematic;
+    $$('[data-ratio]').forEach(b=>b.classList.toggle('active',b.dataset.ratio===state.ratio));
+    $$('[data-resolution]').forEach(b=>b.classList.toggle('active',b.dataset.resolution===state.resolution));
+    $$('[data-duration]').forEach(b=>b.classList.toggle('active',Number(b.dataset.duration)===state.duration));
+    $('#autoDuration').classList.toggle('active',state.autoDuration);$('#durationStatus').textContent=state.autoDuration?'OTOMATIS':`AKTIF: ${state.duration}S`;
+  }
+  function updateFromSidebar(){state.title=$('#projectTitle').value;state.genre=$('#genre').value;state.country=$('#country').value;state.dialogueLang=$('#dialogueLang').value;state.storyIdea=$('#storyIdea').value;state.dialogue=$('#dialogueToggle').checked;state.consistency=$('#consistencyToggle').checked;state.cinematic=$('#cinematicToggle').checked;persist();}
+  function setTab(tab){activeTab=tab;$$('.top-tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));const headings={script:['Naskah Cerita','Tulis, revisi, dan simpan naskah proyek.'],characters:['Karakter Cerita','Atur nama, peran, dan deskripsi visual karakter.'],locations:['Lokasi Cerita','Kelola latar tempat agar kontinuitas adegan terjaga.'],props:['Properti Cerita','Daftar benda penting yang muncul dalam cerita.'],scenes:['Storyboard Adegan','Atur urutan visual, prompt, dan detail setiap adegan.'],thumbnail:['Studio Thumbnail','Susun thumbnail proyek dan unduh hasil desain sederhana.'],render:['Render Video','Periksa proyek, unggah video hasil AI, dan ekspor data proyek.']};$('#pageTitle').textContent=headings[tab][0];$('#pageSubtitle').textContent=headings[tab][1];render();if(innerWidth<=760)$('#sidebar').classList.remove('open');}
+  function artMarkup(scene,i){const cls=scene.art||'shop';return `<div class="art ${cls}"><span class="art-label">SCENE ${String(i+1).padStart(2,'0')}</span><span class="art-watermark">SALEHUDDIN 22</span><div class="sunlight"></div>${cls==='shop'?'<div class="shop-sign">TOKO BUNGA<br>MELATI</div><div class="window"></div><div class="counter"></div><span class="plant p1">🪴</span><span class="plant p2">🌿</span><div class="actor a1"></div><div class="actor a2"></div><div class="actor a3"></div>':`<span class="plant p1">${cls==='rain'?'🌧️':cls==='home'?'🪴':'🌳'}</span><span class="plant p2">${cls==='night'?'🌙':'🌿'}</span><span class="art-emoji">${scene.icon||'🎬'}</span><div class="actor a2"></div>`}</div>`;}
+  function sceneView(){
+    const scenes=state.scenes;
+    if(!scenes.length)return `<div class="section-panel"><h2>Belum ada adegan</h2><p>Tambahkan adegan untuk mulai membuat storyboard.</p><button class="btn primary" id="addScene">＋ Tambah Adegan</button></div>`;
+    return `<div class="notice"><span>💡</span><div><strong>Pratinjau storyboard.</strong> Ilustrasi pada kartu adalah placeholder lokal untuk membantu menyusun cerita, bukan hasil gambar AI. Prompt dapat disalin untuk digunakan pada layanan generator gambar/video.</div></div><div class="workspace"><div class="scene-grid">${scenes.map((s,i)=>`<article class="scene-card" data-scene-card="${i}">${artMarkup(s,i)}<div class="scene-meta"><div class="scene-line"><h3>${escapeHtml(s.title)}</h3><span class="scene-no">Adegan ${i+1}</span></div><p class="scene-desc">${escapeHtml(s.description)}</p><div class="scene-buttons"><button class="btn soft" data-open-detail="${i}">✎ Detail</button><button class="btn soft" data-copy-prompt="${i}">▢ Prompt EN</button><button class="btn soft" data-copy-prompt-id="${i}">▢ Prompt ID</button><button class="btn danger" data-delete-scene="${i}">Hapus</button></div></div></article>`).join('')}</div><div class="detail-panel"><button class="detail-toggle" id="detailToggle">✎ Detail Adegan #${state.activeScene+1} · Klik untuk buka/tutup <span>⌄</span></button><div class="detail-body" id="detailBody"><div class="option-grid"><div><label class="field-label" style="color:#625b70">Judul Adegan</label><input class="field" id="sceneTitleInput"></div><div><label class="field-label" style="color:#625b70">Lokasi</label><input class="field" id="scenePlaceInput"></div></div><label class="field-label" style="color:#625b70">Deskripsi Adegan</label><textarea id="sceneDescriptionInput"></textarea><label class="field-label" style="color:#625b70">Prompt Bahasa Indonesia</label><textarea id="scenePromptIdInput"></textarea><label class="field-label" style="color:#625b70">Prompt Bahasa Inggris</label><textarea id="scenePromptEnInput"></textarea><div class="head-actions" style="margin-top:10px"><button class="btn primary" id="saveSceneDetail">Simpan Detail</button><button class="btn" id="addScene">＋ Tambah Adegan</button></div></div></div><div class="action-strip"><button class="btn" id="copyAllEn">▢ Salin Prompt (EN)</button><button class="btn" id="copyAllId">▢ Salin Prompt (ID)</button><button class="btn yellow" id="generateImage">▧ Generate Image</button><button class="btn" id="uploadVideoBtn">▣ Upload Video</button><button class="btn primary" id="generateVideo">▷ Generate Video</button><button class="btn yellow" id="downloadProject">⬇ Download</button><label class="select-inline">Durasi <select id="sceneDuration" class="select-inline" style="border:0;padding:0"><option>5s</option><option>8s</option><option selected>10s</option><option>12s</option><option>15s</option></select></label><label class="select-inline">Speed <select id="sceneSpeed" class="select-inline" style="border:0;padding:0"><option>0.5x</option><option selected>1x</option><option>1.5x</option><option>2x</option></select></label></div><div id="uploadedVideoArea"></div></div>`;
+  }
+  function entityView(type){const config={characters:{items:state.characters,icon:'♟',title:'Karakter',desc:'Deskripsi visual karakter membantu menjaga konsistensi penampilan di seluruh adegan.'},locations:{items:state.locations,icon:'⌖',title:'Lokasi',desc:'Catat detail latar, suasana, waktu, dan ciri visual setiap lokasi.'},props:{items:state.props,icon:'⬡',title:'Properti',desc:'Kelola properti penting agar tidak berubah atau hilang antaradegan.'}}[type];return `<div class="section-panel"><h2>${config.title} (${config.items.length})</h2><p>${config.desc}</p><div class="entity-grid">${config.items.map((item,i)=>`<div class="entity-card"><div class="entity-icon">${config.icon}</div><h3>${escapeHtml(item.name)}</h3><p>${escapeHtml(item.role||item.desc||item.look||'Belum ada keterangan.')}</p><button class="btn" data-edit-entity="${type}:${i}">✎ Ubah Data</button></div>`).join('')}<div class="entity-card" style="border-style:dashed;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center"><div class="entity-icon">＋</div><h3>Tambah ${config.title}</h3><p>Buat data baru untuk proyek.</p><button class="btn primary" data-add-entity="${type}">＋ Tambah</button></div></div></div>`;}
+  function scriptView(){return `<div class="section-panel"><h2>Naskah: ${escapeHtml(state.title)}</h2><p>Gunakan ruang ini untuk menulis dialog, deskripsi narator, dan urutan kejadian. Perubahan disimpan otomatis pada perangkat ini.</p><textarea class="script-area" id="scriptEditor" spellcheck="true">${escapeHtml(state.script)}</textarea><div class="head-actions" style="margin-top:12px"><button class="btn primary" id="saveScript">▣ Simpan Naskah</button><button class="btn" id="copyScript">▢ Salin Naskah</button><button class="btn yellow" id="downloadScript">⬇ Unduh .TXT</button></div></div>`;}
+  function thumbnailView(){return `<div class="section-panel"><h2>Thumbnail Studio</h2><p>Masukkan teks utama dan subjudul untuk membuat desain thumbnail sederhana yang bisa diunduh sebagai PNG.</p><div class="option-grid"><div><label class="field-label" style="color:#5d566c">Teks Utama</label><input class="field" id="thumbTitleInput" value="${escapeAttr(state.title)}"></div><div><label class="field-label" style="color:#5d566c">Teks Pendukung</label><input class="field" id="thumbSubInput" value="FILM PENDEK SINEMATIK"></div></div><div class="thumb-preview" id="thumbPreview"><div><div class="thumb-kicker">SALEHUDDIN 22 STUDIO PRESENTS</div><div class="thumb-title" id="thumbPreviewTitle">${escapeHtml(state.title)}</div><div class="thumb-sub" id="thumbPreviewSub">FILM PENDEK SINEMATIK</div></div></div><div class="head-actions" style="justify-content:center;margin-top:13px"><button class="btn primary" id="downloadThumb">⬇ Unduh Thumbnail PNG</button></div></div>`;}
+  function renderView(){return `<div class="section-panel"><h2>Render Video & Ekspor</h2><p>Versi awal ini menyiapkan panel kerja dan menerima file video hasil generator eksternal. Render video AI otomatis perlu integrasi API/backend.</p><div class="render-grid"><div><h3 style="font-size:14px">Pengaturan proyek</h3><div class="checklist"><label class="check"><input type="checkbox" checked disabled> Naskah dan ide cerita tersedia</label><label class="check"><input type="checkbox" ${state.characters.length?'checked':''} disabled> Data karakter (${state.characters.length})</label><label class="check"><input type="checkbox" ${state.locations.length?'checked':''} disabled> Data lokasi (${state.locations.length})</label><label class="check"><input type="checkbox" ${state.scenes.length?'checked':''} disabled> Storyboard (${state.scenes.length} adegan)</label><label class="check"><input type="checkbox" ${state.videoUrl?'checked':''} disabled> Video hasil generator diunggah</label></div><div class="option-grid"><div><label class="field-label" style="color:#5d566c">Rasio</label><input class="field" value="${state.ratio}" readonly></div><div><label class="field-label" style="color:#5d566c">Resolusi rencana</label><input class="field" value="${state.resolution}" readonly></div></div><button class="btn yellow wide" style="margin-top:12px" id="downloadProject">⬇ Ekspor Data Proyek (.JSON)</button></div><div><h3 style="font-size:14px">Video hasil AI / video lokal</h3><div id="renderVideoSlot">${uploadedVideoUrl?`<video class="video-preview" controls src="${uploadedVideoUrl}"></video>`:`<div class="empty-video">🎞️<br><strong>Belum ada video</strong><br>Unggah video dari perangkat untuk melihat pratinjau di sini.</div>`}</div><button class="btn primary wide" style="margin-top:10px" id="uploadVideoBtn">＋ Unggah Video</button><p style="font-size:10px;color:#888;margin-top:8px">Catatan: file video tetap berada di perangkat/browser dan tidak otomatis dikirim ke server.</p></div></div></div>`;}
+  function render(){updateCounts();let html='';if(activeTab==='scenes')html=sceneView();else if(activeTab==='script')html=scriptView();else if(activeTab==='characters'||activeTab==='locations'||activeTab==='props')html=entityView(activeTab);else if(activeTab==='thumbnail')html=thumbnailView();else if(activeTab==='render')html=renderView();$('#view').innerHTML=html;attachViewEvents();}
+  function escapeHtml(value=''){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  function escapeAttr(value=''){return escapeHtml(value);}
+  async function copyText(text){try{await navigator.clipboard.writeText(text);toast('Prompt berhasil disalin.');}catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Teks disalin.');}catch(_){modal('Salin teks',text);}ta.remove();}}
+  function activeScene(){return state.scenes[Math.min(state.activeScene,state.scenes.length-1)]||null;}
+  function openDetail(index){state.activeScene=index;const scene=state.scenes[index];if(!scene)return;$('#detailBody').classList.add('open');$('#detailToggle').innerHTML=`✎ Detail Adegan #${index+1} · ${escapeHtml(scene.title)} <span>⌃</span>`;$('#sceneTitleInput').value=scene.title;$('#scenePlaceInput').value=scene.place;$('#sceneDescriptionInput').value=scene.description;$('#scenePromptIdInput').value=scene.promptId;$('#scenePromptEnInput').value=scene.promptEn;}
+  function addScene(){const n=state.scenes.length+1;state.scenes.push({title:`Adegan Baru ${n}`,place:'Lokasi belum ditentukan',description:'Tuliskan ringkasan visual adegan ini.',promptId:'Deskripsikan karakter, lokasi, aksi, ekspresi, angle kamera, pencahayaan, dan suasana.',promptEn:'Describe the characters, location, action, expression, camera angle, lighting, and mood.',art:'home',icon:'🎬'});state.activeScene=state.scenes.length-1;persist();render();openDetail(state.activeScene);toast('Adegan baru ditambahkan.');}
+  function attachViewEvents(){
+    $$('[data-open-detail]').forEach(b=>b.addEventListener('click',()=>openDetail(Number(b.dataset.openDetail))));
+    $$('[data-copy-prompt]').forEach(b=>b.addEventListener('click',()=>copyText(state.scenes[Number(b.dataset.copyPrompt)].promptEn)));
+    $$('[data-copy-prompt-id]').forEach(b=>b.addEventListener('click',()=>copyText(state.scenes[Number(b.dataset.copyPromptId)].promptId)));
+    $$('[data-delete-scene]').forEach(b=>b.addEventListener('click',()=>{const i=Number(b.dataset.deleteScene);if(confirm(`Hapus Adegan ${i+1}?`)){state.scenes.splice(i,1);state.activeScene=Math.max(0,Math.min(state.activeScene,state.scenes.length-1));persist();render();toast('Adegan dihapus.');}}));
+    $('#detailToggle')?.addEventListener('click',()=>$('#detailBody').classList.toggle('open'));
+    $('#saveSceneDetail')?.addEventListener('click',()=>{const s=activeScene();if(!s)return;s.title=$('#sceneTitleInput').value;s.place=$('#scenePlaceInput').value;s.description=$('#sceneDescriptionInput').value;s.promptId=$('#scenePromptIdInput').value;s.promptEn=$('#scenePromptEnInput').value;persist();render();openDetail(state.activeScene);toast('Detail adegan disimpan.');});
+    $('#addScene')?.addEventListener('click',addScene);
+    $('#copyAllEn')?.addEventListener('click',()=>copyText(state.scenes.map((s,i)=>`SCENE ${i+1}: ${s.title}\n${s.promptEn}`).join('\n\n')));
+    $('#copyAllId')?.addEventListener('click',()=>copyText(state.scenes.map((s,i)=>`ADEGAN ${i+1}: ${s.title}\n${s.promptId}`).join('\n\n')));
+    $('#generateImage')?.addEventListener('click',()=>{const s=activeScene();if(!s)return;copyText(s.promptEn);modal('Prompt siap digunakan','Prompt adegan sudah disalin. Tombol ini belum membuat gambar AI secara langsung. Tempel prompt tersebut pada layanan pembuat gambar AI pilihanmu, lalu unggah hasilnya ke proyek.');});
+    $('#generateVideo')?.addEventListener('click',()=>modal('Integrasi video AI belum dipasang','Untuk menghasilkan video AI sungguhan, aplikasi perlu dihubungkan ke API penyedia video AI melalui server/backend. Jangan meletakkan API key rahasia di file HTML atau JavaScript yang dibagikan. Saat ini kamu bisa menyalin prompt, membuat storyboard, lalu mengunggah video hasil generator melalui tombol Upload Video.'));
+    $('#uploadVideoBtn')?.addEventListener('click',()=>$('#videoUpload').click());
+    $('#downloadProject')?.addEventListener('click',downloadProject);
+    $('#saveScript')?.addEventListener('click',()=>{state.script=$('#scriptEditor').value;persist();toast('Naskah disimpan.');});
+    $('#copyScript')?.addEventListener('click',()=>copyText($('#scriptEditor').value));
+    $('#downloadScript')?.addEventListener('click',()=>downloadBlob(new Blob([$('#scriptEditor').value],{type:'text/plain;charset=utf-8'}),'naskah-salehuddin22.txt'));
+    $$('[data-add-entity]').forEach(b=>b.addEventListener('click',()=>editEntity(b.dataset.addEntity,-1)));
+    $$('[data-edit-entity]').forEach(b=>b.addEventListener('click',()=>{const [type,index]=b.dataset.editEntity.split(':');editEntity(type,Number(index));}));
+    $('#thumbTitleInput')?.addEventListener('input',()=>{$('#thumbPreviewTitle').textContent=$('#thumbTitleInput').value||'JUDUL FILM';});
+    $('#thumbSubInput')?.addEventListener('input',()=>{$('#thumbPreviewSub').textContent=$('#thumbSubInput').value||'FILM PENDEK SINEMATIK';});
+    $('#downloadThumb')?.addEventListener('click',downloadThumbnail);
+  }
+  function editEntity(type,index){const list=state[type];const old=index>=0?list[index]:{name:'',role:'',look:'',desc:''};const name=prompt('Nama:',old.name||'');if(name===null)return;const detail=prompt(type==='characters'?'Peran dan tampilan visual:':'Keterangan:',old.role||old.look||old.desc||'');if(detail===null)return;const item={name};if(type==='characters'){item.role=detail;item.look=detail;}else item.desc=detail;if(index>=0)list[index]=item;else list.push(item);persist();render();toast('Data berhasil disimpan.');}
+  function downloadBlob(blob,name){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
+  function downloadProject(){updateFromSidebar();const output={app:'SALEHUDDIN 22 STUDIO',version:'1.0.0',exportedAt:new Date().toISOString(),project:state};downloadBlob(new Blob([JSON.stringify(output,null,2)],{type:'application/json'}),'salehuddin22-project.json');toast('File proyek JSON diunduh.');}
+  function downloadThumbnail(){const title=$('#thumbTitleInput').value||state.title;const sub=$('#thumbSubInput').value||'FILM PENDEK SINEMATIK';const canvas=document.createElement('canvas');canvas.width=1280;canvas.height=720;const ctx=canvas.getContext('2d');const g=ctx.createLinearGradient(0,0,1280,720);g.addColorStop(0,'#1a103f');g.addColorStop(.55,'#5928c9');g.addColorStop(1,'#211431');ctx.fillStyle=g;ctx.fillRect(0,0,1280,720);const glow=ctx.createRadialGradient(990,120,10,990,120,450);glow.addColorStop(0,'rgba(255,223,93,.55)');glow.addColorStop(1,'rgba(255,223,93,0)');ctx.fillStyle=glow;ctx.fillRect(0,0,1280,720);ctx.strokeStyle='rgba(255,255,255,.45)';ctx.lineWidth=3;ctx.strokeRect(35,35,1210,650);ctx.textAlign='center';ctx.fillStyle='#ffe36a';ctx.font='900 30px Arial';ctx.fillText('SALEHUDDIN 22 STUDIO PRESENTS',640,185);ctx.fillStyle='#fff';ctx.font='1000 76px Arial';wrapCanvasText(ctx,title.toUpperCase(),640,315,1080,88);ctx.fillStyle='#3b286b';roundRect(ctx,350,530,580,78,14);ctx.fill();ctx.fillStyle='#ffe02b';ctx.font='900 33px Arial';ctx.fillText(sub.toUpperCase(),640,582);ctx.fillStyle='rgba(255,255,255,.8)';ctx.font='bold 18px Arial';ctx.fillText('STORYBOARD PROJECT',640,650);canvas.toBlob(blob=>{if(blob)downloadBlob(blob,'salehuddin22-thumbnail.png');},'image/png');}
+  function wrapCanvasText(ctx,text,x,y,maxWidth,lineHeight){const words=text.split(/\s+/);let line='',lines=[];for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word;}else line=test;}if(line)lines.push(line);const start=y-(lines.length-1)*lineHeight/2;lines.forEach((l,i)=>ctx.fillText(l,x,start+i*lineHeight));}
+  function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+  // Global bindings and local project persistence.
+  loadSaved();syncSidebar();
+  ['projectTitle','genre','country','dialogueLang','storyIdea','dialogueToggle','consistencyToggle','cinematicToggle'].forEach(id=>$('#'+id).addEventListener('change',updateFromSidebar));
+  $('#projectTitle').addEventListener('input',updateFromSidebar);$('#storyIdea').addEventListener('input',updateFromSidebar);
+  $$('[data-ratio]').forEach(b=>b.addEventListener('click',()=>{state.ratio=b.dataset.ratio;syncSidebar();persist();}));
+  $$('[data-resolution]').forEach(b=>b.addEventListener('click',()=>{state.resolution=b.dataset.resolution;syncSidebar();persist();}));
+  $$('[data-duration]').forEach(b=>b.addEventListener('click',()=>{state.duration=Number(b.dataset.duration);state.autoDuration=false;syncSidebar();persist();}));
+  $('#autoDuration').addEventListener('click',()=>{state.autoDuration=!state.autoDuration;syncSidebar();persist();});
+  $('#generateStory').addEventListener('click',()=>{updateFromSidebar();const heading=state.title||'Cerita Baru';state.script=`JUDUL: ${heading}\nGENRE: ${state.genre}\nLATAR: ${state.country}\n\nIDE CERITA:\n${state.storyIdea}\n\nSTRUKTUR ADEGAN:\n`+state.scenes.map((s,i)=>`ADEGAN ${i+1} — ${s.title}\nLokasi: ${s.place}\n${s.description}\n`).join('\n');persist();setTab('scenes');toast('Kerangka skenario diperbarui dari data proyek.');});
+  $$('.top-tab').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
+  $('#menuBtn').addEventListener('click',()=>$('#sidebar').classList.toggle('open'));
+  $('#saveProject').addEventListener('click',()=>{updateFromSidebar();persist();toast('Proyek disimpan pada browser ini.');});
+  $('#exportProject').addEventListener('click',downloadProject);
+  $('#modalClose').addEventListener('click',()=>$('#modalBackdrop').classList.remove('show'));
+  $('#modalBackdrop').addEventListener('click',e=>{if(e.target.id==='modalBackdrop')$('#modalBackdrop').classList.remove('show');});
+  $('#videoUpload').addEventListener('change',e=>{const file=e.target.files&&e.target.files[0];if(!file)return;if(uploadedVideoUrl)URL.revokeObjectURL(uploadedVideoUrl);uploadedVideoUrl=URL.createObjectURL(file);state.videoUrl=file.name;persist();if(activeTab==='render')render();else{$('#uploadedVideoArea').innerHTML=`<div style="margin-top:14px"><strong style="font-size:12px">Video terunggah: ${escapeHtml(file.name)}</strong><video class="video-preview" controls src="${uploadedVideoUrl}" style="display:block;margin-top:7px"></video></div>`;}toast('Video siap dipratinjau pada perangkat ini.');});
+  render();
+  // PWA install prompt; available only in compatible browsers.
+  let installPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;const btn=document.createElement('button');btn.className='btn yellow';btn.textContent='⬇ Pasang Aplikasi';btn.id='installAppBtn';$('.head-actions').appendChild(btn);btn.addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;btn.remove();});});
+  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('Service worker:',err)));}
+})();
+</script>
+</body>
+</html>
